@@ -26,20 +26,22 @@ The `Property` workflow draws 20,000 inputs per test every night.
 
 ## Mutation testing
 
-[gremlins](https://github.com/go-gremlins/gremlins) v0.6.0 changes one comparison or arithmetic operator at a time and runs the package's tests; a mutant no test notices is a line the tests execute without checking. The `Mutation` workflow mutates the game's rules (`road/`, `internal/engine/`, `internal/save/`): the lines a pull request changes, and all of them once a week. The screens, sound and pictures are left out: one run of `internal/game`'s tests takes about 40 seconds.
+[gomagi](https://github.com/nao1215/gomagi) changes one expression at a time and runs the tests that reach it; a mutant no test notices is a line the tests execute without checking. The `Mutation` workflow mutates the game's rules (`road/`, `internal/engine/`, `internal/save/`) on every pull request that changes Go code and once a week. The screens, sound and pictures are left out: one run of `internal/game`'s tests takes about 40 seconds.
 
 ```sh
-gremlins unleash --workers 4 --timeout-coefficient 30 \
-  --exclude-files '^(internal/(assets|character|game|gfx|input|sound)|e2e|scripts|tools)/' --exclude-files '^[^/]+\.go$' .
+go install github.com/nao1215/gomagi/cmd/gomagi@latest
+gomagi run --workers 4 ./road ./internal/engine ./internal/save
 ```
 
-Measured on 2026-11-19, the first full run, with an 8 GiB memory cap per process:
+Measured on 2026-12-01 with gomagi, 8.5 minutes with four workers:
 
-| Package | Killed | Lived | Not covered | Timed out | Efficacy |
+| Package | Killed | Lived | Not covered | Timed out | Score |
 |---|---|---|---|---|---|
-| `internal/save` | 17 | 1 | 8 | 0 | 94.44% |
-| `internal/engine` | 173 | 91 | 12 | 8 | 65.53% |
-| `road` | 664 | 990 | 169 | 18 | 40.15% |
-| All | 854 | 1082 | 189 | 26 | 44.11% |
+| `internal/save` | 15 | 1 | 0 | 0 | 93.75% |
+| `internal/engine` | 188 | 91 | 0 | 12 | 67.38% |
+| `road` | 778 | 1126 | 17 | 28 | 40.86% |
+| All | 981 | 1218 | 17 | 40 | 44.61% |
 
-Half of the survivors (503) are in `road/themes.go`, the numbers that lay out each designed theme (widths, offsets, how often a pillar or a sweet appears); `road.go` (253) and `idle.go` (187) follow. Many of those numbers can move a little without any rule breaking, so not every survivor is a missing test, but a test that pins a theme's layout for a fixed seed would kill most of them. The whole-run searches (`RABBITRUN_LONG_TESTS=1`) are not part of the mutation run. A pull request should not lower the efficacy below this table.
+The first run, on 2026-11-19 with gremlins v0.6.0, scored 44.11%.
+
+Many of the survivors (508 of 1218) are in `road/themes.go`, the numbers that lay out each designed theme (widths, offsets, how often a pillar or a sweet appears); `road.go` (332) and `idle.go` (231) follow. Many of those numbers can move a little without any rule breaking, so not every survivor is a missing test, but a test that pins a theme's layout for a fixed seed would kill most of them. The whole-run searches (`RABBITRUN_LONG_TESTS=1`) are not part of the mutation run. A pull request should not lower the score below this table.
