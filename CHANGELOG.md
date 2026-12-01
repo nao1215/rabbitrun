@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Changed
+
+- Mutation testing runs gomagi instead of gremlins and mutates the game's rules whole on every pull request that changes Go code, not only the changed lines; the job no longer installs the Ebitengine headers or an X server, since the rules do not link Ebitengine.
+
 ## [0.3.2] - 2026-11-19
 
 ### Changed
