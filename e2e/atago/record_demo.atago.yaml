@@ -117,10 +117,10 @@ scenarios:
       MESA_SHADER_CACHE_DISABLE: "true"
     steps:
       - fixture:
-          file: config/rabbitrun/save.json
+          path: config/rabbitrun/save.json
           content: '{"characters": {}}'
       - fixture:
-          file: home/Library/Application Support/rabbitrun/save.json
+          path: home/Library/Application Support/rabbitrun/save.json
           content: '{"characters": {}}'
       - run:
           command: rabbitrun --record-demo demo.mp4 --record-seconds 2 --record-char cute --record-stage 2
@@ -152,7 +152,7 @@ scenarios:
       MESA_SHADER_CACHE_DISABLE: "true"
     steps:
       - fixture:
-          file: bin/ffmpeg
+          path: bin/ffmpeg
           content: "#!/bin/sh\ncat >/dev/null\nexit 7\n"
           mode: "0755"
       - run:
@@ -178,7 +178,7 @@ scenarios:
       MESA_SHADER_CACHE_DISABLE: "true"
     steps:
       - fixture:
-          file: bin/ffmpeg
+          path: bin/ffmpeg
           content: "#!/bin/sh\nexec 0<&-\nsleep 1\n"
           mode: "0755"
       - run:

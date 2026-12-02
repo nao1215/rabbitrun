@@ -24,10 +24,10 @@ scenarios:
       MESA_SHADER_CACHE_DISABLE: "true"
     steps:
       - fixture:
-          file: config/rabbitrun/save.json
+          path: config/rabbitrun/save.json
           content: '{"characters": {}}'
       - fixture:
-          file: home/Library/Application Support/rabbitrun/save.json
+          path: home/Library/Application Support/rabbitrun/save.json
           content: '{"characters": {}}'
       - run:
           command: rabbitrun --capture shots/new
@@ -75,7 +75,7 @@ scenarios:
   - name: a file where the directory should be exits 1 before a window opens
     steps:
       - fixture:
-          file: shots
+          path: shots
           content: "not a directory\n"
       - run:
           command: rabbitrun --capture shots
@@ -102,7 +102,7 @@ scenarios:
       MESA_SHADER_CACHE_DISABLE: "true"
     steps:
       - fixture:
-          file: shots/title.png/keep
+          path: shots/title.png/keep
           content: ""
       - run:
           command: rabbitrun --capture shots
