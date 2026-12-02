@@ -22,10 +22,10 @@ scenarios:
       HOME: "${workdir}/home"
     steps:
       - fixture:
-          file: config/rabbitrun/save.json
+          path: config/rabbitrun/save.json
           content: '{"extra_found": true, "word_told": true}'
       - fixture:
-          file: home/Library/Application Support/rabbitrun/save.json
+          path: home/Library/Application Support/rabbitrun/save.json
           content: '{"extra_found": true, "word_told": true}'
       - run:
           command: rabbitrun --reset-save
@@ -50,10 +50,10 @@ scenarios:
       HOME: "${workdir}/home"
     steps:
       - fixture:
-          file: config/rabbitrun/save.json
+          path: config/rabbitrun/save.json
           content: '{"extra_found": true}'
       - fixture:
-          file: home/Library/Application Support/rabbitrun/save.json
+          path: home/Library/Application Support/rabbitrun/save.json
           content: '{"extra_found": true}'
       - run:
           command: rabbitrun --reset-save
@@ -105,10 +105,10 @@ scenarios:
       HOME: "${workdir}/home"
     steps:
       - fixture:
-          file: config/rabbitrun/save.json
+          path: config/rabbitrun/save.json
           content: '{"word_told": true}'
       - fixture:
-          file: config/rabbitrun/save.json.bak
+          path: config/rabbitrun/save.json.bak
           content: '{"older": true}'
       - run:
           command: rabbitrun --reset-save
@@ -121,7 +121,7 @@ scenarios:
       - assert:
           file:
             path: config/rabbitrun/save.json.bak
-            equals: '{"word_told": true}'
+            equals_bytes: '{"word_told": true}'
 
   - name: the backup holds the old save byte for byte (macOS path)
     only:
@@ -131,7 +131,7 @@ scenarios:
       HOME: "${workdir}/home"
     steps:
       - fixture:
-          file: home/Library/Application Support/rabbitrun/save.json
+          path: home/Library/Application Support/rabbitrun/save.json
           content: '{"word_told": true}'
       - run:
           command: rabbitrun --reset-save
@@ -140,7 +140,7 @@ scenarios:
       - assert:
           file:
             path: home/Library/Application Support/rabbitrun/save.json.bak
-            equals: '{"word_told": true}'
+            equals_bytes: '{"word_told": true}'
 
   # A save directory that cannot be renamed into is a real failure: exit 1 with the
   # reason, and the save stays where it was. Permission bits do not bind root or
@@ -155,10 +155,10 @@ scenarios:
       HOME: "${workdir}/home"
     steps:
       - fixture:
-          file: config/rabbitrun/save.json
+          path: config/rabbitrun/save.json
           content: '{"word_told": true}'
       - fixture:
-          file: home/Library/Application Support/rabbitrun/save.json
+          path: home/Library/Application Support/rabbitrun/save.json
           content: '{"word_told": true}'
       - run:
           shell: true

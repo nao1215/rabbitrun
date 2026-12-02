@@ -88,7 +88,7 @@ scenarios:
   - name: a file where the directory should be exits 1 and writes nothing
     steps:
       - fixture:
-          file: taken
+          path: taken
           content: "not a directory\n"
       - run:
           command: rabbitrun --bgm-wav taken
@@ -110,7 +110,7 @@ scenarios:
   - name: a WAV that cannot be written exits 1 at once and writes nothing
     steps:
       - fixture:
-          file: wav/spring_0calm.wav/keep
+          path: wav/spring_0calm.wav/keep
           content: ""
       - run:
           command: rabbitrun --bgm-wav wav
