@@ -134,6 +134,18 @@ Rabbit Run needs Go 1.26.6 or later. CI tests Go 1.26.6 and the latest release o
 brew install --cask nao1215/tap/rabbitrun
 ```
 
+### Use Scoop
+
+On Windows:
+
+```shell
+scoop bucket add nao1215 https://github.com/nao1215/scoop-bucket
+```
+
+```shell
+scoop install rabbitrun
+```
+
 ### Install from a package or binary
 
 [The release page](https://github.com/nao1215/rabbitrun/releases) contains packages in .deb, .rpm, and .apk formats for `amd64` and `arm64`, plus `.tar.gz` archives for Linux/macOS and `.zip` archives for Windows. Unpack an archive and run `rabbitrun` (`rabbitrun.exe` on Windows), or install a package:
