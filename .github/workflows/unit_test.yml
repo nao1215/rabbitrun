@@ -43,11 +43,11 @@ jobs:
 
       # Installs the OpenGL/X11/ALSA headers and Xvfb on Linux; a no-op on
       # macOS and Windows.
-      - uses: nao1215/setup-ebitengine@cfefbee9dc7af161aebb2c8d36c07a0e1727271a # v1.0.0
+      - uses: nao1215/setup-ebitengine@083da332e3672733b738b2c44e7f20beb2e0fa17 # v1.0.1
         with:
           xvfb: true
 
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: ${{ matrix.go }}
 
@@ -86,11 +86,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: nao1215/setup-ebitengine@cfefbee9dc7af161aebb2c8d36c07a0e1727271a # v1.0.0
+      - uses: nao1215/setup-ebitengine@083da332e3672733b738b2c44e7f20beb2e0fa17 # v1.0.1
         with:
           xvfb: true
 
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: "stable"
           check-latest: true
