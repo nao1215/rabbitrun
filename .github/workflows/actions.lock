@@ -22,7 +22,7 @@ workflows:
     '.github/workflows/e2e.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5'
-        - 'nao1215/setup-atago@e573acee4be10bbfc6089f3319cb406918d566fa'
+        - 'nao1215/setup-atago@952c21b9196bfa87f3b457b0cd8d0c7de3cc459d'
         - 'nao1215/setup-ebitengine@083da332e3672733b738b2c44e7f20beb2e0fa17'
     '.github/workflows/fuzz.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
@@ -120,24 +120,24 @@ dependencies:
         commit: 'sha1-27d5ce7f107fe9357f9df03efb73ab90386fccae'
         owner_id: 44036562
         repo_id: 215566462
-    'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9':
-        ref: 'v6.1.0'
-        commit: 'sha1-55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
-        owner_id: 44036562
-        repo_id: 215566462
     'actions/cache@9255dc7a253b0ccc959486e2bca901246202afeb':
         ref: 'v5.0.1'
         commit: 'sha1-9255dc7a253b0ccc959486e2bca901246202afeb'
         owner_id: 44036562
         repo_id: 215566462
-    'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1':
-        ref: 'v7.0.1'
-        commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
+    'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9':
+        ref: 'v6.1.0'
+        commit: 'sha1-55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
         owner_id: 44036562
-        repo_id: 197814629
+        repo_id: 215566462
     'actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8':
         ref: 'v6.0.1'
         commit: 'sha1-8e8c483db84b4bee98b60c0593521ed34d9990e8'
+        owner_id: 44036562
+        repo_id: 197814629
+    'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1':
+        ref: 'v7.0.1'
+        commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
     'actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346':
@@ -231,9 +231,9 @@ dependencies:
         uses:
             - 'actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3'
             - 'k1low/gh-setup@5fb38d34ea857e5a942b6fe10f1723e55055f6c0'
-    'nao1215/setup-atago@e573acee4be10bbfc6089f3319cb406918d566fa':
-        ref: 'v0.1.6'
-        commit: 'sha1-e573acee4be10bbfc6089f3319cb406918d566fa'
+    'nao1215/setup-atago@952c21b9196bfa87f3b457b0cd8d0c7de3cc459d':
+        ref: 'v0.1.7'
+        commit: 'sha1-952c21b9196bfa87f3b457b0cd8d0c7de3cc459d'
         owner_id: 22737008
         repo_id: 1286059375
     'nao1215/setup-ebitengine@083da332e3672733b738b2c44e7f20beb2e0fa17':
