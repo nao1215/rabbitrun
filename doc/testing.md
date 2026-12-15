@@ -26,22 +26,19 @@ The `Property` workflow draws 20,000 inputs per test every night.
 
 ## Mutation testing
 
-[gomagi](https://github.com/nao1215/gomagi) changes one expression at a time and runs the tests that reach it; a mutant no test notices is a line the tests execute without checking. The `Mutation` workflow mutates the game's rules (`road/`, `internal/engine/`, `internal/save/`) on every pull request that changes Go code and once a week. The screens, sound and pictures are left out: one run of `internal/game`'s tests takes about 40 seconds.
+[gomagi](https://github.com/nao1215/gomagi) changes one expression at a time and runs the tests that reach it; a mutant no test notices is a line the tests execute without checking. The `Mutation` workflow mutates the whole module once a week, the screens, sound and pictures included, and the lines a pull request changes. Both run under Xvfb, since `internal/game` and the other screen packages open a window in their tests. The weekly run fails below a score of 50.
 
 ```sh
 go install github.com/nao1215/gomagi/cmd/gomagi@latest
-gomagi run --workers 4 ./road ./internal/engine ./internal/save
+xvfb-run --auto-servernum gomagi run --workers 4 ./...
 ```
 
-Measured on 2026-12-01 with gomagi, 8.5 minutes with four workers:
+Measured on 2026-12-15 with gomagi v0.7.4, 39.5 minutes with four workers on 32 CPUs:
 
 | Package | Killed | Lived | Not covered | Timed out | Score |
 |---|---|---|---|---|---|
-| `internal/save` | 15 | 1 | 0 | 0 | 93.75% |
-| `internal/engine` | 188 | 91 | 0 | 12 | 67.38% |
-| `road` | 778 | 1126 | 17 | 28 | 40.86% |
-| All | 981 | 1218 | 17 | 40 | 44.61% |
+| All | 2680 | 2308 | 211 | 83 | 53.73% |
 
-The first run, on 2026-11-19 with gremlins v0.6.0, scored 44.11%.
+The game's rules alone (`road/`, `internal/engine/`, `internal/save/`) scored 44.61% on 2026-12-01 with gomagi, in 8.5 minutes, and 44.11% on 2026-11-19 with gremlins v0.6.0. Until 2026-12-15 only those packages were mutated: one run of `internal/game`'s tests takes about 40 seconds, and gomagi before v0.7.4 could not build its tests, whose TestMain hands `m` to `runTests`. `internal/game` holds 1,921 of the module's 5,293 mutants and 1,304 of its 2,308 survivors, 793 of them changes of arithmetic.
 
-Many of the survivors (508 of 1218) are in `road/themes.go`, the numbers that lay out each designed theme (widths, offsets, how often a pillar or a sweet appears); `road.go` (332) and `idle.go` (231) follow. Many of those numbers can move a little without any rule breaking, so not every survivor is a missing test, but a test that pins a theme's layout for a fixed seed would kill most of them. The whole-run searches (`RABBITRUN_LONG_TESTS=1`) are not part of the mutation run. A pull request should not lower the score below this table.
+Many of the survivors in the rules are in `road/themes.go`, the numbers that lay out each designed theme (widths, offsets, how often a pillar or a sweet appears); `road.go` and `idle.go` follow. Many of those numbers can move a little without any rule breaking, so not every survivor is a missing test, but a test that pins a theme's layout for a fixed seed would kill most of them. The whole-run searches (`RABBITRUN_LONG_TESTS=1`) are not part of the mutation run.

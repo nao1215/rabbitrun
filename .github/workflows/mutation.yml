@@ -1,16 +1,18 @@
 name: Mutation
 # Mutation testing rewrites one expression at a time and checks that a test
 # fails. gomagi builds one test binary per package that holds every mutant and
-# runs only the tests that reach each one, so the game's rules are mutated
-# whole on every pull request that changes Go code and weekly: the run took
-# 8.5 minutes locally (32 CPUs, --workers 4) on 2026-12-01.
+# runs only the tests that reach each one.
 #
-# Only the game's rules are mutated: road/ (the road and what happens on it),
-# internal/engine/ (speeds, the careful player's search) and internal/save/.
-# The screens, sound and pictures (internal/game, gfx, sound, input, assets,
-# character) are checked by their own tests and the pixel tests, and one run of
-# internal/game's tests takes about 40 seconds, which a mutant would pay each
-# time. The rules do not link Ebitengine, so this job needs no X server.
+# - On a pull request that changes Go code, only the lines it changes are
+#   mutated (--diff).
+# - Weekly, the whole module is mutated, the screens, sound and pictures
+#   included. It took 40 minutes locally (32 CPUs, --workers 4, gomagi v0.7.4)
+#   on 2026-12-15 and scored 53.73%; doc/testing.md records it. --min-score
+#   sits a few points below, and the run fails when tests stop killing
+#   mutants they used to kill.
+#
+# internal/game and the other screen packages link Ebitengine and their tests
+# open a window, so both jobs run under Xvfb, as the unit tests do.
 on:
   schedule:
     - cron: '0 3 * * 0'
@@ -20,6 +22,7 @@ on:
       - '**.go'
       - go.mod
       - go.sum
+      - .github/workflows/mutation.yml
 
 permissions:
   contents: read
@@ -32,17 +35,27 @@ jobs:
   mutation:
     name: Mutation testing
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version-file: go.mod
+      - uses: nao1215/setup-ebitengine@083da332e3672733b738b2c44e7f20beb2e0fa17 # v1.0.1
+        with:
+          xvfb: true
       - uses: nao1215/setup-gomagi@9477e2d6387b7f41b36c6ec184284d5c1b5a9676 # v0.1.0
-      - name: Mutate the game's rules
-        run: gomagi run --workers 4 --output mutation.html ./road ./internal/engine ./internal/save
+      - name: Mutate the lines this pull request changes
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: xvfb-run --auto-servernum gomagi run --workers 4 --diff "$BASE_SHA" --output mutation.html ./...
+      - name: Mutate the module
+        if: github.event_name != 'pull_request'
+        run: xvfb-run --auto-servernum gomagi run --workers 4 --min-score 50 --output mutation.html ./...
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
