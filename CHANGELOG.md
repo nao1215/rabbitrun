@@ -6,7 +6,7 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Changed
 
-- Mutation testing runs gomagi instead of gremlins and mutates the game's rules whole on every pull request that changes Go code, not only the changed lines; the job no longer installs the Ebitengine headers or an X server, since the rules do not link Ebitengine.
+- Mutation testing runs gomagi instead of gremlins. It mutates the whole module once a week, the screens, sound and pictures included, and the lines a pull request changes, both under Xvfb; the weekly run fails below a score of 50.
 - The end-to-end tests run on the latest atago release (v0.33.0 today) instead of a pinned v0.31.0.
 
 ## [0.3.2] - 2026-11-19
