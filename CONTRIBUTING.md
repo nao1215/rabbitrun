@@ -89,3 +89,7 @@ The images under `assets/` and the music data in `internal/sound/songs_data.go` 
 ### 6. Commit messages
 
 Use [Conventional Commits](https://www.conventionalcommits.org/) prefixes (`feat:`, `fix:`, `docs:`, `test:`, `chore:`, `ci:` ...). The release notes are grouped by them.
+
+## AI assistants
+
+You may use an LLM to write a contribution. Do not add a `Co-authored-by:` trailer or a "Generated with" line for an AI tool. A pull request that has one is closed, because it shows this file was not read.
