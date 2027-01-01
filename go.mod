@@ -3,9 +3,9 @@ module github.com/nao1215/rabbitrun
 go 1.26.6
 
 require (
-	github.com/hajimehoshi/ebiten/v2 v2.10.6
+	github.com/hajimehoshi/ebiten/v2 v2.10.7
 	github.com/spf13/pflag v1.1.0
-	golang.org/x/image v0.48.0
+	golang.org/x/image v0.49.0
 	pgregory.net/rapid v1.3.0
 )
 
@@ -18,6 +18,6 @@ require (
 	github.com/jfreymuth/pulse v0.1.3 // indirect
 	github.com/srwiley/rasterx v0.0.0-20220730225603-2ab79fcdd4ef // indirect
 	golang.org/x/sync v0.25.0 // indirect
-	golang.org/x/sys v0.50.0 // indirect
-	golang.org/x/text v0.44.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 )
